@@ -1,3 +1,4 @@
+import { watchInView } from './in-view'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import './stage.css'
 import { checkSeam, createAct, Stopped, type Script } from './act'
@@ -522,15 +523,14 @@ export function Stage<S extends object>({
 
     const markOffscreen = () => stage.toggleAttribute('data-offscreen', !onScreen || document.hidden)
     markOffscreen()
-    const io = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting
+    const unwatchView = watchInView(root, (inView) => {
+      onScreen = inView
       // Off screen its CSS animations pause too, so nothing runs out of view
       markOffscreen()
       onScreen ? start() : stop()
       // Site change: wait until most of the stage is showing, so a play-once
       // demo isn't over before anyone has scrolled to it.
-    }, { threshold: 0.6 })
-    io.observe(root)
+    })
     const onVisibility = () => {
       markOffscreen()
       document.hidden ? stop() : start()
@@ -549,7 +549,7 @@ export function Stage<S extends object>({
       root.addEventListener('pointerleave', leave)
     }
     return () => {
-      io.disconnect()
+      unwatchView()
       document.removeEventListener('visibilitychange', onVisibility)
       root.removeEventListener('pointerenter', enter)
       root.removeEventListener('pointerleave', leave)

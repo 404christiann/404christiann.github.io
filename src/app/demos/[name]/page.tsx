@@ -2,12 +2,9 @@
 
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Montserrat } from 'next/font/google'
 import DemoFrame from './DemoFrame'
 import { DEMO_NAMES, isDemoName } from './names'
 import './demo-page.css'
-
-const montserrat = Montserrat({ subsets: ['latin'], weight: '900', style: 'italic', variable: '--demo-montserrat' })
 
 export const dynamicParams = false
 
@@ -22,9 +19,5 @@ export function generateStaticParams() {
 export default async function DemoPage({ params }: { params: Promise<{ name: string }> }) {
   const { name } = await params
   if (!isDemoName(name)) notFound()
-  return (
-    <div className={montserrat.variable}>
-      <DemoFrame name={name} />
-    </div>
-  )
+  return <DemoFrame name={name} />
 }

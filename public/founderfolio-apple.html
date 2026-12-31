@@ -28,7 +28,7 @@
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;
   font-size:100%; font-optical-sizing:auto;
   --ink:#1d1d1f; --muted:#65656a; --paper:#fff; --card:#f5f5f7;
-  --line:#dedee3; --accent:#0066cc; --ease-out:cubic-bezier(.23,1,.32,1);
+  --line:#dedee3; --accent:#0066cc; --pop:linear-gradient(#0a6cff,#0053dc); --greens:linear-gradient(100deg,#9be9a8,#40c463 35%,#30a14e 65%,#216e39); --radius:.875rem; --ease-out:cubic-bezier(.23,1,.32,1);
 }
 * { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; scroll-behavior:auto; }
@@ -43,113 +43,98 @@ button { font:inherit; cursor:pointer; }
 .surface { container-type:inline-size; background:var(--paper); }
 .site { width:min(100%,40rem); margin:auto; padding:4.5rem 1.5rem 2rem; }
 .reference-header h1 { margin:0 0 .75rem; font-size:2.25rem; font-weight:600; line-height:1.1; letter-spacing:-.04em; }
-.reference-header p { margin:0; max-width:30rem; color:var(--muted); font-size:1rem; line-height:1.6; letter-spacing:0; }
-.header-links { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem; margin-top:1.5rem; }
-.header-links .talk { margin-right:.5rem; }
-.header-link { display:inline-flex; align-items:center; min-height:2.75rem; padding:0 .75rem; border-radius:999px; color:var(--ink); font-size:.8125rem; font-weight:500; text-decoration:none; transition:background-color 150ms ease; }
-.talk { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; min-height:2.75rem; padding:.65rem 1.1rem; border-radius:999px; color:white; background:var(--ink); font-size:.8125rem; font-weight:600; line-height:1.3; text-decoration:none; transition:transform 120ms var(--ease-out); }
-.talk:active { transform:scale(.97); }
+.reference-header h1 + p { margin:0; max-width:30rem; color:var(--muted); font-size:1rem; line-height:1.6; letter-spacing:0; }
+.header-links { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin-top:1.5rem; }
+.header-link { display:inline-flex; align-items:center; min-height:2.75rem; padding:0 .75rem; border-radius:var(--radius); color:var(--ink); font-size:.8125rem; font-weight:500; text-decoration:none; transition:background-color 150ms ease,transform 120ms var(--ease-out); }
+.talk { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; min-height:2.75rem; padding:.65rem 1.1rem; border-radius:var(--radius); color:white; background:var(--pop); font-size:.8125rem; font-weight:600; line-height:1.3; text-decoration:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,56,160,.2),0 4px 12px rgba(0,83,220,.16); transition:box-shadow 150ms ease,transform 120ms var(--ease-out); }
+.github-link { gap:.55rem; padding:0 .9rem; background:var(--card); font-size:.875rem; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.github-link img { display:block; width:1.25rem; height:1.25rem; }
+.github-weeks { display:grid; grid-template-rows:repeat(3,7px); grid-auto-flow:column; grid-auto-columns:7px; gap:2px; margin-left:.15rem; }
+.github-weeks i { border-radius:2px; background:var(--week,#d5d8dd); }
+.talk:active,.header-link:active { transform:scale(.97); }
+@container (width < 420px) { .header-links { gap:.5rem; } .github-link { gap:.45rem; padding:0 .6rem; } }
+@container (width < 372px) { .github-weeks { display:none; } }
+@supports (corner-shape:squircle) { :root { --radius:1.25rem; } .talk,.header-link,.email-button,.email-face,.project-action { corner-shape:squircle; } }
 section { margin-top:4rem; scroll-margin-top:1.5rem; }
 #reference-products { margin-top:3.5rem; }
 .section-head { margin-bottom:1.125rem; }
 .section-head h2 { font-size:1rem; font-weight:600; line-height:1.35; letter-spacing:-.015em; margin:0 0 .4rem; }
 .section-head p { font-size:.8125rem; line-height:1.6; color:var(--muted); margin:0; }
-.product-list { display:grid; gap:.875rem; }
-.product-card { position:relative; display:block; isolation:isolate; text-decoration:none; padding:1.25rem; border:1px solid rgba(0,0,0,.025); border-radius:1.125rem; background:var(--card); transition:transform 160ms var(--ease-out); }
-.product-card::before { content:""; position:absolute; inset:0; border-radius:inherit; background:#000; opacity:0; pointer-events:none; z-index:-1; transition:opacity 160ms var(--ease-out); }
-.product-card:active { transform:scale(.992); }
-.product-card:active::before { opacity:.035; }
-.card-title { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-bottom:.875rem; border-bottom:1px solid rgba(0,0,0,.085); font-size:.9375rem; line-height:1.35; letter-spacing:-.012em; }
-.card-title strong { font-weight:600; }
-.arrow { width:1rem; height:1rem; flex-shrink:0; color:var(--muted); transition:transform 160ms var(--ease-out); }
-.card-title .arrow { width:1.8rem; height:1.8rem; padding:.4rem; border-radius:50%; background:#ffffffc0; color:#515158; }
-.card-note { color:#57575f; background:#e8e8ed; padding:.25rem .55rem; border-radius:999px; font-size:.6875rem; font-weight:500; letter-spacing:.01em; white-space:nowrap; }
-.product-card p { margin:1rem 0 0; font-size:.875rem; line-height:1.65; color:var(--muted); letter-spacing:0; }
-.tool-list { border-top:1px solid var(--line); }
-.tool-row { display:flex; justify-content:space-between; align-items:center; gap:1.5rem; padding:1.25rem 0; border-bottom:1px solid #eeeeF1; text-decoration:none; }
-.tool-row:last-child { border-bottom:0; }
-.tool-row strong { display:block; font-size:.9375rem; line-height:1.35; letter-spacing:-.01em; font-weight:600; }
-.tool-row p { margin:.4rem 0 0; font-size:.8125rem; line-height:1.6; color:var(--muted); }
-.about-copy p { max-width:36rem; margin:0 0 1rem; font-size:.875rem; line-height:1.75; color:var(--muted); }
-.about-copy p:first-child { color:var(--ink); font-size:1rem; line-height:1.6; letter-spacing:-.01em; }
-.stack-logos { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:center; gap:0; }
-.stack-logo { position:relative; display:grid; place-items:center; min-height:3rem; border-radius:.75rem; text-decoration:none; }
-.stack-logo img { display:block; width:1.45rem; max-height:1.45rem; height:auto; }
-.logo-label { position:absolute; top:calc(100% + .25rem); left:50%; transform:translateX(-50%); z-index:15; pointer-events:none; visibility:hidden; width:max-content; max-width:10rem; padding:.35rem .55rem; border:1px solid var(--line); border-radius:.5rem; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.06); font-size:.6875rem; line-height:1.4; letter-spacing:.015em; color:var(--ink); }
-.stack-logo:first-child .logo-label { left:0; transform:none; }
-.stack-logo:last-child .logo-label { left:auto; right:0; transform:none; }
-.stack-logo:focus-visible { outline-offset:0; background:var(--card); }
-.stack-logo:focus-visible .logo-label { visibility:visible; }
-.github-card { display:block; padding:1.25rem; border:1px solid var(--line); border-radius:1.125rem; box-shadow:0 2px 8px rgba(0,0,0,.025); text-decoration:none; }
+.github-card { display:block; padding:1.25rem; border:1.5px solid transparent; border-radius:1.125rem; background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--greens) border-box; box-shadow:0 2px 8px rgba(0,0,0,.025); text-decoration:none; transition:box-shadow 150ms ease; }
 .github-heading { display:flex; justify-content:space-between; align-items:start; gap:1rem; margin-bottom:1.5rem; }
 .github-heading h3 { font-size:.9375rem; font-weight:600; line-height:1.4; letter-spacing:-.015em; margin:0; }
 .github-heading p { font-size:.75rem; color:var(--muted); margin:.2rem 0 0; }
 .github-total { text-align:right; }
 .github-total strong { font-size:1.75rem; font-weight:600; line-height:1.05; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
-.github-total span { display:block; color:var(--muted); font-size:.6875rem; margin-top:.15rem; }
+.github-total span { display:block; color:var(--muted); font-size:.75rem; margin-top:.15rem; }
 .chart-scroll { overflow-x:auto; scrollbar-width:thin; overscroll-behavior-x:contain; }
 .contribution-chart { display:block; width:100%; min-width:330px; height:auto; }
 .month { fill:var(--muted); font-family:inherit; font-size:10px; }
 .contribution-chart rect { stroke:#b8bfc7; stroke-width:.5; }
-.github-legend { display:flex; justify-content:end; align-items:center; gap:.3rem; margin-top:.5rem; color:var(--muted); font-size:.625rem; letter-spacing:.015em; }
+.github-legend { display:flex; justify-content:end; align-items:center; gap:.3rem; margin-top:.5rem; color:var(--muted); font-size:.75rem; letter-spacing:.015em; }
 .github-legend i { width:9px; height:9px; border:1px solid #b8bfc7; border-radius:2px; background:var(--level); }
-.github-meta { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0 .75rem; margin:.6rem 0 0; font-size:.625rem; color:var(--muted); letter-spacing:.015em; }
+.github-meta { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0 .75rem; margin:.6rem 0 0; font-size:.75rem; color:var(--muted); letter-spacing:.015em; }
 .github-meta a { display:inline-flex; align-items:center; min-height:2.75rem; color:var(--accent); }
-.calendar-hint { display:none; color:var(--muted); font-size:.6875rem; margin:0; }
-.footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; margin-top:4rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.6875rem; letter-spacing:.015em; }
+.calendar-hint { display:none; color:var(--muted); font-size:.75rem; margin:0; }
+.footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; margin-top:4rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.75rem; letter-spacing:.015em; }
 .footer p { margin:0; }
 .footer nav { display:flex; gap:1.25rem; }
 .footer a { display:inline-flex; align-items:center; min-height:2.75rem; text-decoration:none; color:var(--accent); }
-.keyboard .product-card,.keyboard .product-card::before,.keyboard .arrow,.keyboard .talk { transition:none; }
-.keyboard .product-card:active,.keyboard .talk:active { transform:none; }
 @media (hover:hover) and (pointer:fine) {
-  .product-card:hover::before { opacity:.025; }
-  .product-card:hover .arrow,.tool-row:hover .arrow { transform:translateX(2px); }
-  .talk:hover { background:#333336; }
-  .header-link:hover { background:var(--card); }
-  .tool-row:hover strong,.footer a:hover { color:var(--accent); }
-  .stack-logo:hover { background:var(--card); }
-  .stack-logo:hover .logo-label { visibility:visible; }
-  .github-card:hover { border-color:#b5b5bd; }
+  .talk:hover { box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,56,160,.24),0 6px 18px rgba(0,83,220,.3); }
+  .header-link:hover { background:#e8e8ed; }
+  .footer a:hover { color:var(--accent); }
+  .github-card:hover { box-shadow:0 2px 14px rgba(48,161,78,.2); }
 }
 @container (max-width:560px) {
   .site { padding-top:2.75rem; }
   .reference-header h1 { font-size:1.875rem; }
-  .reference-header p { max-width:26rem; }
+  .reference-header h1 + p { max-width:26rem; }
   section { margin-top:3.25rem; scroll-margin-top:1.5rem; }
-  .stack-logos { grid-template-columns:repeat(6,minmax(0,1fr)); row-gap:.5rem; }
-  .calendar-hint { display:block; }
 }
+/* Below this width the calendar is wider than its card and scrolls. */
+@container (max-width:419px) { .calendar-hint { display:block; } }
 @container (max-width:350px) {
   .site { padding-left:1.25rem; padding-right:1.25rem; }
-  .product-card { padding:1rem; }
-  .card-title { align-items:start; gap:.6rem; font-size:.875rem; }
   .github-card { padding:1rem; }
   .github-heading h3 { font-size:.8125rem; }
   .github-total strong { font-size:1.5rem; }
-  .stack-logos { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
-@media (prefers-reduced-motion:reduce) {
-  .product-card,.product-card::before,.arrow,.talk { transition:none; }
-  .product-card:hover .arrow,.tool-row:hover .arrow,.product-card:active,.talk:active { transform:none; }
-}
-@media (prefers-contrast:more) { :root { --muted:#333; --line:#76767c; } .product-card { border-color:#76767c; } }
+@media (prefers-contrast:more) { :root { --muted:#333; --line:#76767c; } }
 
 .experience-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
-.experience-row { display:grid; grid-template-columns:4rem minmax(0,1fr) auto; align-items:center; gap:1rem; padding:1.25rem 0; border-bottom:1px solid #eeeef1; }
+.experience-row { display:grid; grid-template-columns:4rem minmax(0,1fr) auto; align-items:center; gap:1rem; padding:1.25rem 0; border-bottom:1px solid var(--line); }
 .experience-row:last-child { border-bottom:0; }
-.company-logo { display:grid; place-items:center; width:4rem; height:3rem; }
+.company-logo { display:grid; grid-template-rows:minmax(0,1fr); place-items:center; width:4rem; height:3rem; }
 .company-logo img { display:block; width:100%; height:100%; object-fit:contain; }
 .company-logo--visa { padding:.5rem; border-radius:.375rem; background:var(--ink); }
 .experience-company h3 { margin:0 0 .3rem; font-size:.875rem; font-weight:600; line-height:1.4; letter-spacing:-.01em; }
 .experience-company p { margin:0; color:var(--muted); font-size:.75rem; line-height:1.6; }
 .experience-company .experience-location { margin-top:.15rem; }
-.experience-period { margin:0; align-self:start; padding-top:.1rem; color:var(--muted); font-size:.6875rem; line-height:1.6; text-align:right; font-variant-numeric:tabular-nums; }
-.email-row { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem .75rem; margin-top:1.25rem; }
-.email-address { min-width:0; font-size:.8125rem; color:var(--muted); user-select:text; -webkit-user-select:text; overflow-wrap:anywhere; }
-.copy-email { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; padding:.5rem .75rem; border:1px solid var(--line); border-radius:.65rem; background:var(--paper); color:var(--ink); font-size:.75rem; font-weight:500; }
-.copy-email:active { background:var(--card); }
-.copy-status { margin:.25rem 0 0; min-height:1.5em; color:var(--muted); font-size:.75rem; }
+.experience-period { margin:0; align-self:start; padding-top:.1rem; color:var(--muted); font-size:.75rem; line-height:1.6; text-align:right; font-variant-numeric:tabular-nums; }
+/* Copying the email turns the button into a chat bubble: typing dots, then the reply.
+   One bubble is clipped down to the dots and opens to full width, so nothing re-lays out. */
+.email-button { position:relative; display:block; width:fit-content; margin:.75rem 0 0; padding:0; border:0; border-radius:var(--radius); background:none; font-size:.9375rem; font-weight:500; line-height:1.3; transition:transform 140ms var(--ease-out); }
+.email-button:active { transform:scale(.97); }
+.email-face { display:flex; align-items:center; gap:.75rem; min-height:3rem; padding:0 1rem; border-radius:var(--radius); background:var(--card); transition:opacity 260ms ease 60ms,transform 360ms var(--ease-out) 60ms,background-color 150ms ease; }
+.email-face svg { width:1.125rem; height:1.125rem; flex-shrink:0; color:var(--muted); }
+.email-address { color:transparent; background:var(--pop); -webkit-background-clip:text; background-clip:text; }
+.reply { position:absolute; inset:0 auto 0 0; display:flex; align-items:center; padding:0 1.125rem; color:#fff; background:var(--pop); white-space:nowrap; pointer-events:none; opacity:0; transform:scale(.92); transform-origin:left bottom; clip-path:inset(0 calc(100% - 4.25rem) 0 0 round 1.5rem 1.5rem 1.5rem .375rem); transition:opacity 180ms ease,transform 220ms var(--ease-out),clip-path 0s 220ms; }
+.reply-text { opacity:0; transform:translateY(4px); transition:opacity 0s 220ms,transform 0s 220ms; }
+.reply-dots { position:absolute; left:0; display:flex; justify-content:center; gap:.3125rem; width:4.25rem; opacity:0; }
+.reply-dots i { width:.4375rem; height:.4375rem; border-radius:50%; background:#fff; }
+.is-sent .email-face { opacity:0; transform:scale(.97); transition:opacity 160ms ease,transform 240ms var(--ease-out); }
+.is-sent .reply { opacity:1; transform:none; clip-path:inset(0 0 0 0 round 1.5rem 1.5rem 1.5rem .375rem); transition:opacity 140ms ease,transform 460ms cubic-bezier(.3,1.3,.5,1),clip-path 420ms cubic-bezier(.32,.72,0,1) 820ms; }
+.is-sent .reply-text { opacity:1; transform:none; transition:opacity 260ms ease 920ms,transform 420ms var(--ease-out) 920ms; }
+.is-sent .reply-dots { animation:reply-dots 960ms ease both; }
+.is-sent .reply-dots i { animation:reply-dot 420ms ease-in-out calc(var(--i)*130ms) infinite alternate both; }
+@keyframes reply-dots { 0% { opacity:0; } 12%,82% { opacity:1; } 100% { opacity:0; } }
+@keyframes reply-dot { from { opacity:.45; transform:none; } to { opacity:1; transform:translateY(-3px); } }
+@media (hover:hover) and (pointer:fine) { .email-button:hover .email-face { background:#e8e8ed; } }
+@media (max-width:359px) { .email-button { font-size:.875rem; } }
+@media (forced-colors:active) { .email-address { color:ButtonText; background:none; } }
+.copy-status:not(.is-error) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.copy-status.is-error { margin:.5rem 0 -1.75rem; color:var(--muted); font-size:.75rem; }
 @container (max-width:560px) {
   .experience-row { grid-template-columns:3rem minmax(0,1fr); gap:.25rem .875rem; align-items:start; }
   .company-logo { grid-row:span 2; width:3rem; height:3rem; }
@@ -160,25 +145,19 @@ section { margin-top:4rem; scroll-margin-top:1.5rem; }
 .brand-mark { display:grid; place-items:center; flex-shrink:0; width:3.75rem; height:3.75rem; padding:.5rem; border:1px solid rgba(0,0,0,.045); border-radius:.8rem; background:white; overflow:hidden; }
 .brand-mark img { display:block; width:100%; height:100%; object-fit:contain; }
 .brand-mark--onzio { padding:0; }
-.brand-mark--onzio img { transform:scale(1.36); }
 .brand-mark--groundwork { padding:.65rem; background:#f3eee6; }
-.work-kind { display:block; margin-top:.25rem; color:var(--muted); font-size:.6875rem; font-weight:400; line-height:1.5; letter-spacing:0; }
 .work-rows { border-top:1px solid var(--line); }
 .work-row { display:grid; grid-template-columns:3.75rem minmax(0,1fr) 1rem; align-items:start; gap:1rem; padding:1.5rem 0; border-bottom:1px solid var(--line); text-decoration:none; }
 .work-row:last-child { border-bottom:0; }
+.work-row strong { transition:color 150ms ease; }
 .work-row .brand-mark { border:0; background:transparent; }
 .work-row .brand-mark--groundwork { background:#f3eee6; }
-.work-row .arrow { margin-top:.25rem; }
-.row-title { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem; }
-.row-title strong { font-size:.9375rem; font-weight:600; line-height:1.4; letter-spacing:-.012em; }
-.row-title .work-kind { margin:0; text-align:right; }
+.work-row .brand-mark--onzio { background:#010101; }
 .row-description { display:block; margin-top:.65rem; color:var(--muted); font-size:.8125rem; line-height:1.65; }
 @media (hover:hover) and (pointer:fine) { .work-row:hover strong { color:var(--accent); } }
 @container (max-width:560px) {
   .work-row { grid-template-columns:3rem minmax(0,1fr) 1rem; gap:.75rem; padding:1.25rem 0; }
   .work-row .brand-mark { width:3rem; height:3rem; }
-  .row-title { display:block; }
-  .row-title .work-kind { margin-top:.25rem; text-align:left; }
 }
 @container (max-width:350px) {
   .work-row { grid-template-columns:2.75rem minmax(0,1fr) .875rem; gap:.625rem; }
@@ -189,29 +168,54 @@ section { margin-top:4rem; scroll-margin-top:1.5rem; }
 #reference-products .work-row { grid-template-columns:3.75rem minmax(0,1fr); }
 .action-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:2.75rem; }
 .action-head strong { font-size:.9375rem; font-weight:600; line-height:1.4; letter-spacing:-.012em; }
-.project-action { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; gap:.65rem; min-height:2.75rem; padding:.65rem .9rem; border:1px solid transparent; border-radius:999px; background:#f1f1f4; color:#4e4e55; font-size:.75rem; font-weight:500; line-height:1.4; letter-spacing:0; white-space:nowrap; transition:opacity 160ms var(--ease-out); }
-.project-action svg { display:block; width:1rem; height:1rem; flex-shrink:0; opacity:.8; }
+.project-action { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; gap:.6rem; min-height:2.75rem; padding:.65rem 1rem .65rem 1.1rem; border-radius:var(--radius); background:var(--project); color:white; font-size:.8125rem; font-weight:600; line-height:1.3; letter-spacing:0; white-space:nowrap; box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgb(var(--project-shadow)/.24),0 4px 12px rgb(var(--project-shadow)/.18); transition:box-shadow 150ms ease,transform 120ms var(--ease-out); }
+/* Each project button is the "Let's connect" button in that project's own color. */
+.work-row { --project:linear-gradient(#0b8442,#07632f); --project-shadow:4 84 40; }
+.work-row[href*="tiffany"] { --project:linear-gradient(#80566d,#5d3b4e); --project-shadow:78 44 63; }
+.project-kind,.label-phone { display:none; }
+.project-arrow { display:grid; place-items:center; width:1.25rem; height:1.25rem; }
+.project-arrow > * { grid-area:1/1; }
+.arrow { display:block; width:1rem; height:1rem; }
+.drop { display:none; }
 #reference-products .row-description { margin-top:.75rem; }
-.work-row:active .project-action { opacity:.72; }
-.keyboard .project-action { transition:none; }
-@media (hover:hover) and (pointer:fine) { .project-action:hover { opacity:.85; } }
+@media (hover:hover) and (pointer:fine) {
+  .work-row:hover .project-action { box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgb(var(--project-shadow)/.28),0 6px 18px rgb(var(--project-shadow)/.34); }
+  /* With a mouse only: a ball (Onzio) or a leaf (Tiffany Venegas) drops in and takes the arrow's place.
+     The script moves the ball; the leaf swings like a pendulum that loses energy. */
+  .project-action { overflow:hidden; }
+  .arrow { transition:translate 220ms var(--ease-out); }
+  .drop { display:block; width:1.25rem; height:1.25rem; translate:0 -2.6rem; rotate:-220deg; will-change:translate,rotate; transition:translate 280ms var(--ease-out),rotate 280ms var(--ease-out); }
+  .drop--ball { width:1.75rem; height:1.75rem; margin:-.25rem; rotate:none; }
+  .ball-spin { display:block; width:100%; height:100%; will-change:transform; background:url(/founderfolio-assets/work/ball.webp?v=2) center/contain no-repeat; }
+  .ball-body { display:block; width:100%; height:100%; transform-origin:50% 100%; will-change:transform; }
+  .ball-spin svg { display:block; width:100%; height:100%; }
+  .ball-shadow { width:1.15rem; height:.25rem; translate:0 .875rem; border-radius:50%; background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent); opacity:0; will-change:transform,opacity; }
+  .drop--leaf { width:1.125rem; height:1.125rem; translate:-.7rem -2.6rem; rotate:-75deg; }
+  .work-row:hover .arrow { translate:3rem 0; transition:translate 260ms var(--ease-out) 160ms; }
+  .work-row:hover .drop { translate:0 0; rotate:0deg; transition:translate 620ms ease-out,rotate 620ms var(--ease-out); }
+  @supports (transition-timing-function:linear(0,1)) {
+    .work-row:hover .drop--leaf { transition-duration:850ms,1100ms; transition-timing-function:cubic-bezier(.33,1,.68,1),linear(0,0.0136,0.0512,0.1078,0.179,0.2604,0.3484,0.4395,0.5308,0.6199,0.7047,0.7837,0.8558,0.9201,0.9762,1.0239,1.0633,1.0946,1.1183,1.135,1.1454,1.1501,1.15,1.1458,1.1383,1.1281,1.1162,1.1029,1.089,1.0749,1.0611,1.048,1.0358,1.0248,1.0151,1.0069,1.0001,0.9948,0.991,0.9885,0.9872,0.9869,0.9875,0.9889,0.9907,0.9929,0.9953,0.9977,1); }
+  }
+}
+.work-row:active .project-action { transform:scale(.97); }
 @container (max-width:560px) {
-  #reference-products .work-row { grid-template-columns:3rem minmax(0,1fr); }
-  .row-copy { display:flex; flex-direction:column; align-items:start; min-width:0; }
-  .action-head { display:contents; }
-  .action-head strong { order:0; padding-top:.15rem; }
-  #reference-products .row-description { order:1; margin-top:.65rem; }
-  .project-action { order:2; margin-top:.85rem; min-height:3rem; max-width:100%; }
+  #reference-products .work-row { grid-template-columns:3rem minmax(0,1fr) auto; align-items:center; row-gap:0; }
+  .row-copy,.action-head { display:contents; }
+  .project-kind { display:block; color:var(--muted); font-size:.8125rem; font-weight:400; letter-spacing:0; }
+  .label-wide { display:none; }
+  .label-phone { display:inline; }
+  #reference-products .row-description { grid-column:1/-1; margin-top:.85rem; }
+  .project-action { gap:.4rem; padding:.6rem .85rem .6rem 1rem; }
 }
 @container (max-width:350px) {
-  #reference-products .work-row { grid-template-columns:2.75rem minmax(0,1fr); }
-  .project-action { gap:.5rem; padding-left:.75rem; padding-right:.75rem; }
+  #reference-products .work-row { grid-template-columns:2.75rem minmax(0,1fr) auto; }
 }
-@media (prefers-contrast:more) { .project-action { color:var(--ink); border-color:var(--line); } }
+@media (prefers-contrast:more) { .email-face { box-shadow:inset 0 0 0 1px var(--line); } }
 
 /* Official social marks retain their native artwork and colors. */
 .footer nav { gap:.25rem; align-items:center; }
-.footer a { justify-content:center; width:2.75rem; min-height:2.75rem; border-radius:.5rem; }
+.footer a { justify-content:center; width:2.75rem; min-height:2.75rem; border-radius:.5rem; transition:background-color 150ms ease,transform 120ms var(--ease-out); }
+.footer a:active { transform:scale(.97); }
 .footer a img { display:block; object-fit:contain; }
 .footer-github { width:1.5rem; height:1.5rem; }
 .footer-linkedin { width:1.375rem; height:1.375rem; }
@@ -220,10 +224,21 @@ section { margin-top:4rem; scroll-margin-top:1.5rem; }
 /* Stageshow demo under Onzio: same well and radius as the page's cards. */
 .work-item { padding-bottom:1.5rem; border-bottom:1px solid var(--line); }
 .work-item .work-row { border-bottom:0; padding-bottom:1rem; }
-.work-demo { aspect-ratio:592/420; border-radius:1.125rem; background:var(--card) url(/demos/onzio-opening-wide.jpg) center/cover; overflow:hidden; }
+.work-demo { aspect-ratio:592/584; border-radius:1.125rem; background:var(--card) url(/demos/onzio-opening-wide.jpg) center/cover; overflow:hidden; }
 .work-demo iframe { display:block; width:100%; height:100%; border:0; pointer-events:none; }
-@container (max-width:560px) {
-  .work-demo { aspect-ratio:342/340; background-image:url(/demos/onzio-opening-compact.jpg); }
+/* The demo switches to its phone layout below 440px of its own width: 440 plus the 48px of page padding. */
+@container (width < 488px) {
+  .work-demo { aspect-ratio:342/582; background-image:url(/demos/onzio-opening-compact.jpg); }
+}
+
+/* No motion for keyboard use or reduced motion. Keep this last, so it overrides the rules above. */
+.keyboard .talk,.keyboard .header-link,.keyboard .email-button,.keyboard .email-button *,.keyboard .github-card,.keyboard .work-row strong,.keyboard .project-action,.keyboard .project-arrow *,.keyboard .footer a { transition:none!important; animation:none!important; }
+.keyboard .talk:active,.keyboard .header-link:active,.keyboard .email-button:active,.keyboard .footer a:active,.keyboard .work-row:active .project-action { transform:none; }
+@media (prefers-reduced-motion:reduce) {
+  .talk,.header-link,.email-button,.email-button *,.github-card,.work-row strong,.project-action,.project-arrow *,.footer a { transition:none!important; animation:none!important; }
+  .talk:active,.header-link:active,.email-button:active,.footer a:active,.work-row:active .project-action { transform:none; }
+  .work-row:hover .arrow { translate:none; }
+  .project-arrow .drop,.ball-shadow { display:none; }
 }
 </style>
 </head>
@@ -231,9 +246,8 @@ section { margin-top:4rem; scroll-margin-top:1.5rem; }
   <a class="skip" href="#portfolio">Skip to portfolio</a>
 <main class="surface reference" id="portfolio" aria-label="Christian Alcala’s portfolio">
         <div class="site">
-          <header class="reference-header" id="reference-top"><h1>Christian Alcala</h1><p>Full-stack software engineer building polished products that make complex workflows feel simple. Previously at Oracle, now building Onzio and independent projects.</p><div class="header-links"><a class="talk" href="https://www.linkedin.com/in/christian-alcala-a0b999155/" target="_blank" rel="noopener noreferrer">Let’s connect</a><a class="header-link" href="https://github.com/404christiann" target="_blank" rel="noopener noreferrer">GitHub</a><a class="header-link" href="#reference-contact">Email</a></div></header>
-          <section id="reference-products" aria-labelledby="ref-products-title"><header class="section-head"><h2 id="ref-products-title">Selected work</h2><p>Two live products, built end to end.</p></header><div class="work-rows"><div class="work-item"><a class="work-row" href="https://onziofutbol.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Onzio, club platform (opens in a new tab)" aria-describedby="onzio-description"><span class="brand-mark brand-mark--onzio "><img src="/founderfolio-assets/work/onzio.png" alt="" width="80" height="80"></span><span class="row-copy"><span class="action-head"><strong>Onzio</strong><span class="project-action"><span>Club platform</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="row-description" id="onzio-description">A website and operations platform for soccer clubs. I built the public experience, tools for nontechnical staff, and the architecture that keeps each club’s content and access separate.</span></span></a><div class="work-demo"><iframe src="/demos/onzio" title="Onzio: club staff open a match in the admin, name the opponent and save, and Diverse City FC's website updates." loading="lazy" tabindex="-1" scrolling="no"></iframe></div></div><a class="work-row" href="https://www.tiffanyvenegaslcsw.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Tiffany Venegas, LCSW, therapist website (opens in a new tab)" aria-describedby="tiffany-venegas-description"><span class="brand-mark brand-mark--groundwork "><img src="/founderfolio-assets/work/ground-work.png" alt="" width="80" height="80"></span><span class="row-copy"><span class="action-head"><strong>Tiffany Venegas, LCSW</strong><span class="project-action"><span>Therapist website</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="row-description" id="tiffany-venegas-description">A welcoming website for a California therapist who sees clients over telehealth. Clear service information, thoughtful motion, and a simple contact form help visitors get to know Tiffany and reach out.</span></span></a></div></section>
-          <section id="reference-about" aria-labelledby="ref-about-title"><header class="section-head"><h2 id="ref-about-title">About</h2></header><div class="about-copy"><p>I’m a full-stack engineer building polished products for soccer clubs and independent businesses. I like working across the interface and backend to make complicated workflows feel straightforward.</p><p>At Oracle, I helped build conversational experiences in Oracle Analytics Cloud, making it easier to create and refine visualizations. That shaped how I work: understand the workflow, keep the interface clear, and give the engineering behind it the same care.</p><p>Today, I’m building Onzio and independent websites. Away from the screen, I play soccer and run. This site brings together the products I’m building and the experience I bring to my next role or collaboration.</p></div></section>
+          <header class="reference-header" id="reference-top"><h1>Christian Alcala</h1><p>Full-stack software engineer building polished products that make complex workflows feel simple. Previously at Oracle, now building Onzio and independent projects.</p><div class="header-links"><a class="talk" href="https://www.linkedin.com/in/christian-alcala-a0b999155/" target="_blank" rel="noopener noreferrer">Let’s connect</a><a class="header-link github-link" href="https://github.com/404christiann" target="_blank" rel="noopener noreferrer"><img src="/founderfolio-assets/social-github.svg" alt="" width="20" height="20"><span class="github-link-text">GitHub</span><span class="github-weeks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a></div><button class="email-button" type="button" aria-label="Copy christianjavieralcala@gmail.com"><span class="email-face"><span class="email-address">christianjavieralcala@gmail.com</span><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M15 2C16.1046 2 17 2.89543 17 4V16C17 17.1046 16.1046 18 15 18H5C3.89543 18 3 17.1046 3 16L3 4C3 2.89543 3.89543 2 5 2L15 2ZM15 3.5C15.2761 3.5 15.5 3.72386 15.5 4V16C15.5 16.2761 15.2761 16.5 15 16.5H5C4.72386 16.5 4.5 16.2761 4.5 16L4.5 4C4.5 3.72386 4.72386 3.5 5 3.5L15 3.5Z" fill="currentColor"/><path d="M7 21C7 20.5858 7.33579 20.25 7.75 20.25L17 20.25C18.2426 20.25 19.25 19.2426 19.25 18L19.25 6.75C19.25 6.33579 19.5858 6 20 6C20.4142 6 20.75 6.33579 20.75 6.75L20.75 18C20.75 20.0711 19.0711 21.75 17 21.75L7.75 21.75C7.33579 21.75 7 21.4142 7 21Z" fill="currentColor"/></svg></span><span class="reply" aria-hidden="true"><span class="reply-dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span><span class="reply-text">talk soon! 😎</span></span></button><p class="copy-status" role="status" aria-live="polite" aria-atomic="true"></p></header>
+          <section id="reference-products" aria-labelledby="ref-products-title"><header class="section-head"><h2 id="ref-products-title">Selected work</h2><p>Two live products, built end to end.</p></header><div class="work-rows"><div class="work-item"><a class="work-row" href="https://onziofutbol.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Onzio, soccer platform (opens in a new tab)" aria-describedby="onzio-description"><span class="brand-mark brand-mark--onzio "><img src="/founderfolio-assets/work/onzio.png?v=2" alt="" width="80" height="80"></span><span class="row-copy"><span class="action-head"><strong>Onzio<span class="project-kind">Soccer platform</span></strong><span class="project-action"><span class="label-wide">Soccer platform</span><span class="label-phone">Visit</span><span class="project-arrow"><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="ball-shadow"></i><span class="drop drop--ball" aria-hidden="true"><span class="ball-body"><span class="ball-spin"><svg viewBox="55 52 262 262"><clipPath id="ball-edge"><circle cx="185.96" cy="183.2" r="122.6"/></clipPath><g clip-path="url(#ball-edge)"><g class="ball-eye"><clipPath id="ball-lid-0"><path clip-rule="evenodd"/></clipPath><rect fill="#1b1b1b" clip-path="url(#ball-lid-0)"/></g><g class="ball-eye"><clipPath id="ball-lid-1"><path clip-rule="evenodd"/></clipPath><rect fill="#1b1b1b" clip-path="url(#ball-lid-1)"/></g></g></svg></span></span></span></span></span></span><span class="row-description" id="onzio-description">Onzio gives soccer teams and leagues a website and one portal to run it. Staff tell the assistant what changed, check the preview, and tap Apply to update the site. I built the websites, the portal and the assistant, and kept content and access separate for each club.</span></span></a><div class="work-demo"><iframe src="/demos/onzio" title="Onzio Assistant demo: club staff ask it to move Saturday’s game, review the change card and apply it, while a trophy and a soccer ball look on." loading="lazy" tabindex="-1" scrolling="no"></iframe></div></div><a class="work-row" href="https://www.tiffanyvenegaslcsw.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Tiffany Venegas, LCSW, therapist website (opens in a new tab)" aria-describedby="tiffany-venegas-description"><span class="brand-mark brand-mark--groundwork "><img src="/founderfolio-assets/work/ground-work.png" alt="" width="80" height="80"></span><span class="row-copy"><span class="action-head"><strong>Tiffany Venegas, LCSW<span class="project-kind">Therapist website</span></strong><span class="project-action"><span class="label-wide">Therapist website</span><span class="label-phone">Visit</span><span class="project-arrow"><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="drop drop--leaf" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span></span></span><span class="row-description" id="tiffany-venegas-description">A welcoming website for a California therapist who sees clients over telehealth. Clear service information, thoughtful motion, and a simple contact form help visitors get to know Tiffany and reach out.</span></span></a></div></section>
           <section id="reference-experience" aria-labelledby="ref-experience-title">
             <header class="section-head"><h2 id="ref-experience-title">Experience</h2><p>Across enterprise software, research, and developer tools.</p></header>
             <ul class="experience-list">
@@ -243,50 +257,24 @@ section { margin-top:4rem; scroll-margin-top:1.5rem; }
               <li class="experience-row"><div class="company-logo company-logo--visa"><img src="/founderfolio-assets/employer-visa.png" alt="" width="64" height="48" loading="lazy"></div><div class="experience-company"><h3>Visa</h3><p>Software Engineer Intern</p><p class="experience-location">Foster City, CA</p></div><p class="experience-period">May 2019 – Aug 2019</p></li>
             </ul>
           </section>
-          <section class="stack-section" id="reference-stack" aria-labelledby="ref-stack-title"><header class="section-head"><h2 id="ref-stack-title">Stack</h2></header><div class="stack-logos" aria-label="Technology logos retained from the reference"><a class="stack-logo" href="https://nextjs.org/" target="_blank" rel="noopener noreferrer" aria-label="Next.js"><img src="/founderfolio-assets/nextjs.svg" alt="" width="24" height="24"><span class="logo-label">Next.js</span></a>
-<a class="stack-logo" href="https://react.dev/" target="_blank" rel="noopener noreferrer" aria-label="React"><img src="/founderfolio-assets/react.svg" alt="" width="24" height="24"><span class="logo-label">React</span></a>
-<a class="stack-logo" href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer" aria-label="TypeScript"><img src="/founderfolio-assets/typescript.svg" alt="" width="24" height="24"><span class="logo-label">TypeScript</span></a>
-<a class="stack-logo" href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer" aria-label="Tailwind CSS"><img src="/founderfolio-assets/tailwind.svg" alt="" width="24" height="24"><span class="logo-label">Tailwind CSS</span></a>
-<a class="stack-logo" href="https://www.shopify.com/" target="_blank" rel="noopener noreferrer" aria-label="Shopify"><img src="/founderfolio-assets/shopify.svg" alt="" width="24" height="24"><span class="logo-label">Shopify</span></a>
-<a class="stack-logo" href="https://www.framer.com/" target="_blank" rel="noopener noreferrer" aria-label="Framer"><img src="/founderfolio-assets/framer.svg" alt="" width="24" height="24"><span class="logo-label">Framer</span></a>
-<a class="stack-logo" href="https://stripe.com/" target="_blank" rel="noopener noreferrer" aria-label="Stripe"><img src="/founderfolio-assets/stripe.svg" alt="" width="24" height="24"><span class="logo-label">Stripe</span></a>
-<a class="stack-logo" href="https://supabase.com/" target="_blank" rel="noopener noreferrer" aria-label="Supabase"><img src="/founderfolio-assets/supabase.svg" alt="" width="24" height="24"><span class="logo-label">Supabase</span></a>
-<a class="stack-logo" href="https://vercel.com/" target="_blank" rel="noopener noreferrer" aria-label="Vercel"><img src="/founderfolio-assets/vercel.svg" alt="" width="24" height="24"><span class="logo-label">Vercel</span></a>
-<a class="stack-logo" href="https://railway.com/" target="_blank" rel="noopener noreferrer" aria-label="Railway"><img src="/founderfolio-assets/railway.svg" alt="" width="24" height="24"><span class="logo-label">Railway</span></a>
-<a class="stack-logo" href="https://openai.com/" target="_blank" rel="noopener noreferrer" aria-label="OpenAI"><img src="/founderfolio-assets/openai.svg" alt="" width="24" height="24"><span class="logo-label">OpenAI</span></a>
-<a class="stack-logo" href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer" aria-label="Anthropic"><img src="/founderfolio-assets/anthropic.svg" alt="" width="24" height="24"><span class="logo-label">Anthropic</span></a>
-</div></section>
           <section id="reference-github" aria-labelledby="ref-github-title"><header class="section-head"><h2 id="ref-github-title">GitHub</h2></header><a class="github-card" href="https://github.com/404christiann" target="_blank" rel="noopener noreferrer" aria-label="Open Christian’s GitHub profile, 893 contributions in 2026"><div class="github-heading"><div><h3>Contributions this year</h3><p>@404christiann</p></div><div class="github-total"><strong>893</strong><span>contributions</span></div></div><div class="chart-scroll"><svg class="contribution-chart" viewBox="0 0 636 116" role="img" aria-label="GitHub contribution calendar for 404christiann in 2026. 893 contributions. Updated November 5, 2026." xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="month">Jan</text><text x="60" y="12" class="month">Feb</text><text x="108" y="12" class="month">Mar</text><text x="156" y="12" class="month">Apr</text><text x="204" y="12" class="month">May</text><text x="264" y="12" class="month">Jun</text><text x="312" y="12" class="month">Jul</text><text x="360" y="12" class="month">Aug</text><text x="420" y="12" class="month">Sep</text><text x="468" y="12" class="month">Oct</text><text x="528" y="12" class="month">Nov</text><text x="576" y="12" class="month">Dec</text><rect x="0" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 01, 2026: 0 contributions</title></rect><rect x="0" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 02, 2026: 0 contributions</title></rect><rect x="0" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 03, 2026: 0 contributions</title></rect><rect x="12" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 04, 2026: 0 contributions</title></rect><rect x="12" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 05, 2026: 0 contributions</title></rect><rect x="12" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 06, 2026: 0 contributions</title></rect><rect x="12" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 07, 2026: 0 contributions</title></rect><rect x="12" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 08, 2026: 0 contributions</title></rect><rect x="12" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 09, 2026: 0 contributions</title></rect><rect x="12" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 10, 2026: 0 contributions</title></rect><rect x="24" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 11, 2026: 0 contributions</title></rect><rect x="24" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 12, 2026: 0 contributions</title></rect><rect x="24" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 13, 2026: 0 contributions</title></rect><rect x="24" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 14, 2026: 0 contributions</title></rect><rect x="24" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 15, 2026: 0 contributions</title></rect><rect x="24" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 16, 2026: 0 contributions</title></rect><rect x="24" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 17, 2026: 0 contributions</title></rect><rect x="36" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 18, 2026: 0 contributions</title></rect><rect x="36" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 19, 2026: 0 contributions</title></rect><rect x="36" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 20, 2026: 0 contributions</title></rect><rect x="36" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 21, 2026: 0 contributions</title></rect><rect x="36" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 22, 2026: 0 contributions</title></rect><rect x="36" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 23, 2026: 0 contributions</title></rect><rect x="36" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 24, 2026: 0 contributions</title></rect><rect x="48" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 25, 2026: 0 contributions</title></rect><rect x="48" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 26, 2026: 0 contributions</title></rect><rect x="48" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 27, 2026: 0 contributions</title></rect><rect x="48" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 28, 2026: 0 contributions</title></rect><rect x="48" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 29, 2026: 0 contributions</title></rect><rect x="48" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 30, 2026: 0 contributions</title></rect><rect x="48" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jan 31, 2026: 0 contributions</title></rect><rect x="60" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 01, 2026: 0 contributions</title></rect><rect x="60" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 02, 2026: 0 contributions</title></rect><rect x="60" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 03, 2026: 0 contributions</title></rect><rect x="60" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 04, 2026: 0 contributions</title></rect><rect x="60" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 05, 2026: 0 contributions</title></rect><rect x="60" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 06, 2026: 0 contributions</title></rect><rect x="60" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 07, 2026: 0 contributions</title></rect><rect x="72" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 08, 2026: 0 contributions</title></rect><rect x="72" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 09, 2026: 0 contributions</title></rect><rect x="72" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 10, 2026: 0 contributions</title></rect><rect x="72" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 11, 2026: 0 contributions</title></rect><rect x="72" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 12, 2026: 0 contributions</title></rect><rect x="72" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 13, 2026: 0 contributions</title></rect><rect x="72" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 14, 2026: 0 contributions</title></rect><rect x="84" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 15, 2026: 0 contributions</title></rect><rect x="84" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 16, 2026: 0 contributions</title></rect><rect x="84" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 17, 2026: 0 contributions</title></rect><rect x="84" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 18, 2026: 0 contributions</title></rect><rect x="84" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 19, 2026: 0 contributions</title></rect><rect x="84" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 20, 2026: 0 contributions</title></rect><rect x="84" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 21, 2026: 0 contributions</title></rect><rect x="96" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 22, 2026: 0 contributions</title></rect><rect x="96" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 23, 2026: 0 contributions</title></rect><rect x="96" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 24, 2026: 0 contributions</title></rect><rect x="96" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 25, 2026: 0 contributions</title></rect><rect x="96" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 26, 2026: 0 contributions</title></rect><rect x="96" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 27, 2026: 0 contributions</title></rect><rect x="96" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Feb 28, 2026: 0 contributions</title></rect><rect x="108" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 01, 2026: 0 contributions</title></rect><rect x="108" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 02, 2026: 0 contributions</title></rect><rect x="108" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 03, 2026: 0 contributions</title></rect><rect x="108" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 04, 2026: 0 contributions</title></rect><rect x="108" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 05, 2026: 0 contributions</title></rect><rect x="108" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 06, 2026: 0 contributions</title></rect><rect x="108" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 07, 2026: 0 contributions</title></rect><rect x="120" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 08, 2026: 0 contributions</title></rect><rect x="120" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 09, 2026: 0 contributions</title></rect><rect x="120" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 10, 2026: 0 contributions</title></rect><rect x="120" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 11, 2026: 0 contributions</title></rect><rect x="120" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 12, 2026: 0 contributions</title></rect><rect x="120" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 13, 2026: 0 contributions</title></rect><rect x="120" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 14, 2026: 0 contributions</title></rect><rect x="132" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 15, 2026: 0 contributions</title></rect><rect x="132" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 16, 2026: 0 contributions</title></rect><rect x="132" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 17, 2026: 0 contributions</title></rect><rect x="132" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 18, 2026: 0 contributions</title></rect><rect x="132" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 19, 2026: 0 contributions</title></rect><rect x="132" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 20, 2026: 0 contributions</title></rect><rect x="132" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 21, 2026: 0 contributions</title></rect><rect x="144" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 22, 2026: 0 contributions</title></rect><rect x="144" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 23, 2026: 0 contributions</title></rect><rect x="144" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 24, 2026: 0 contributions</title></rect><rect x="144" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 25, 2026: 0 contributions</title></rect><rect x="144" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 26, 2026: 0 contributions</title></rect><rect x="144" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 27, 2026: 0 contributions</title></rect><rect x="144" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 28, 2026: 0 contributions</title></rect><rect x="156" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 29, 2026: 0 contributions</title></rect><rect x="156" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Mar 30, 2026: 0 contributions</title></rect><rect x="156" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Mar 31, 2026: 1 contribution</title></rect><rect x="156" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Apr 01, 2026: 1 contribution</title></rect><rect x="156" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 02, 2026: 0 contributions</title></rect><rect x="156" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 03, 2026: 0 contributions</title></rect><rect x="156" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 04, 2026: 0 contributions</title></rect><rect x="168" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 05, 2026: 0 contributions</title></rect><rect x="168" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 06, 2026: 0 contributions</title></rect><rect x="168" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 07, 2026: 0 contributions</title></rect><rect x="168" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 08, 2026: 0 contributions</title></rect><rect x="168" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 09, 2026: 0 contributions</title></rect><rect x="168" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 10, 2026: 0 contributions</title></rect><rect x="168" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 11, 2026: 0 contributions</title></rect><rect x="180" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 12, 2026: 0 contributions</title></rect><rect x="180" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 13, 2026: 0 contributions</title></rect><rect x="180" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Apr 14, 2026: 1 contribution</title></rect><rect x="180" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 15, 2026: 0 contributions</title></rect><rect x="180" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 16, 2026: 0 contributions</title></rect><rect x="180" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 17, 2026: 0 contributions</title></rect><rect x="180" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 18, 2026: 0 contributions</title></rect><rect x="192" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 19, 2026: 0 contributions</title></rect><rect x="192" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 20, 2026: 0 contributions</title></rect><rect x="192" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 21, 2026: 0 contributions</title></rect><rect x="192" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Apr 22, 2026: 1 contribution</title></rect><rect x="192" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Apr 23, 2026: 1 contribution</title></rect><rect x="192" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 24, 2026: 0 contributions</title></rect><rect x="192" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 25, 2026: 0 contributions</title></rect><rect x="204" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 26, 2026: 0 contributions</title></rect><rect x="204" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 27, 2026: 0 contributions</title></rect><rect x="204" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Apr 28, 2026: 1 contribution</title></rect><rect x="204" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 29, 2026: 0 contributions</title></rect><rect x="204" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Apr 30, 2026: 0 contributions</title></rect><rect x="204" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 01, 2026: 0 contributions</title></rect><rect x="204" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 02, 2026: 0 contributions</title></rect><rect x="216" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 03, 2026: 0 contributions</title></rect><rect x="216" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 04, 2026: 0 contributions</title></rect><rect x="216" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 05, 2026: 0 contributions</title></rect><rect x="216" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 06, 2026: 0 contributions</title></rect><rect x="216" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>May 07, 2026: 1 contribution</title></rect><rect x="216" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 08, 2026: 0 contributions</title></rect><rect x="216" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 09, 2026: 0 contributions</title></rect><rect x="228" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 10, 2026: 0 contributions</title></rect><rect x="228" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 11, 2026: 0 contributions</title></rect><rect x="228" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 12, 2026: 0 contributions</title></rect><rect x="228" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 13, 2026: 0 contributions</title></rect><rect x="228" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 14, 2026: 0 contributions</title></rect><rect x="228" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>May 15, 2026: 1 contribution</title></rect><rect x="228" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 16, 2026: 0 contributions</title></rect><rect x="240" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 17, 2026: 0 contributions</title></rect><rect x="240" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 18, 2026: 0 contributions</title></rect><rect x="240" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 19, 2026: 0 contributions</title></rect><rect x="240" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>May 20, 2026: 2 contributions</title></rect><rect x="240" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>May 21, 2026: 2 contributions</title></rect><rect x="240" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 22, 2026: 0 contributions</title></rect><rect x="240" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 23, 2026: 0 contributions</title></rect><rect x="252" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 24, 2026: 0 contributions</title></rect><rect x="252" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 25, 2026: 0 contributions</title></rect><rect x="252" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 26, 2026: 0 contributions</title></rect><rect x="252" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 27, 2026: 0 contributions</title></rect><rect x="252" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 28, 2026: 0 contributions</title></rect><rect x="252" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 29, 2026: 0 contributions</title></rect><rect x="252" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 30, 2026: 0 contributions</title></rect><rect x="264" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>May 31, 2026: 0 contributions</title></rect><rect x="264" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 01, 2026: 0 contributions</title></rect><rect x="264" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 02, 2026: 0 contributions</title></rect><rect x="264" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 03, 2026: 0 contributions</title></rect><rect x="264" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 04, 2026: 0 contributions</title></rect><rect x="264" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 05, 2026: 0 contributions</title></rect><rect x="264" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 06, 2026: 0 contributions</title></rect><rect x="276" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 07, 2026: 0 contributions</title></rect><rect x="276" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 08, 2026: 0 contributions</title></rect><rect x="276" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 09, 2026: 0 contributions</title></rect><rect x="276" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 10, 2026: 0 contributions</title></rect><rect x="276" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 11, 2026: 0 contributions</title></rect><rect x="276" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jun 12, 2026: 2 contributions</title></rect><rect x="276" y="96" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jun 13, 2026: 1 contribution</title></rect><rect x="288" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jun 14, 2026: 1 contribution</title></rect><rect x="288" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 15, 2026: 0 contributions</title></rect><rect x="288" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jun 16, 2026: 1 contribution</title></rect><rect x="288" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 17, 2026: 0 contributions</title></rect><rect x="288" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 18, 2026: 0 contributions</title></rect><rect x="288" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 19, 2026: 0 contributions</title></rect><rect x="288" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 20, 2026: 0 contributions</title></rect><rect x="300" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 21, 2026: 0 contributions</title></rect><rect x="300" y="36" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jun 22, 2026: 3 contributions</title></rect><rect x="300" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 23, 2026: 0 contributions</title></rect><rect x="300" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 24, 2026: 0 contributions</title></rect><rect x="300" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 25, 2026: 0 contributions</title></rect><rect x="300" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 26, 2026: 0 contributions</title></rect><rect x="300" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 27, 2026: 0 contributions</title></rect><rect x="312" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 28, 2026: 0 contributions</title></rect><rect x="312" y="36" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jun 29, 2026: 3 contributions</title></rect><rect x="312" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jun 30, 2026: 0 contributions</title></rect><rect x="312" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 01, 2026: 0 contributions</title></rect><rect x="312" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 02, 2026: 0 contributions</title></rect><rect x="312" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 03, 2026: 0 contributions</title></rect><rect x="312" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 04, 2026: 0 contributions</title></rect><rect x="324" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 05, 2026: 0 contributions</title></rect><rect x="324" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 06, 2026: 0 contributions</title></rect><rect x="324" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 07, 2026: 0 contributions</title></rect><rect x="324" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 08, 2026: 0 contributions</title></rect><rect x="324" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 09, 2026: 0 contributions</title></rect><rect x="324" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 10, 2026: 0 contributions</title></rect><rect x="324" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 11, 2026: 0 contributions</title></rect><rect x="336" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 12, 2026: 0 contributions</title></rect><rect x="336" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 13, 2026: 0 contributions</title></rect><rect x="336" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 14, 2026: 0 contributions</title></rect><rect x="336" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 15, 2026: 8 contributions</title></rect><rect x="336" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 16, 2026: 11 contributions</title></rect><rect x="336" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 17, 2026: 4 contributions</title></rect><rect x="336" y="96" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 18, 2026: 1 contribution</title></rect><rect x="348" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 19, 2026: 3 contributions</title></rect><rect x="348" y="36" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 20, 2026: 3 contributions</title></rect><rect x="348" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 21, 2026: 12 contributions</title></rect><rect x="348" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 22, 2026: 8 contributions</title></rect><rect x="348" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 23, 2026: 6 contributions</title></rect><rect x="348" y="84" width="9" height="9" rx="1.5" fill="#40c463"><title>Jul 24, 2026: 25 contributions</title></rect><rect x="348" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 25, 2026: 0 contributions</title></rect><rect x="360" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 26, 2026: 1 contribution</title></rect><rect x="360" y="36" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 27, 2026: 13 contributions</title></rect><rect x="360" y="48" width="9" height="9" rx="1.5" fill="#40c463"><title>Jul 28, 2026: 30 contributions</title></rect><rect x="360" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Jul 29, 2026: 0 contributions</title></rect><rect x="360" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 30, 2026: 4 contributions</title></rect><rect x="360" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Jul 31, 2026: 1 contribution</title></rect><rect x="360" y="96" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 01, 2026: 1 contribution</title></rect><rect x="372" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 02, 2026: 1 contribution</title></rect><rect x="372" y="36" width="9" height="9" rx="1.5" fill="#30a14e"><title>Aug 03, 2026: 43 contributions</title></rect><rect x="372" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 04, 2026: 6 contributions</title></rect><rect x="372" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 05, 2026: 3 contributions</title></rect><rect x="372" y="72" width="9" height="9" rx="1.5" fill="#40c463"><title>Aug 06, 2026: 18 contributions</title></rect><rect x="372" y="84" width="9" height="9" rx="1.5" fill="#216e39"><title>Aug 07, 2026: 51 contributions</title></rect><rect x="372" y="96" width="9" height="9" rx="1.5" fill="#40c463"><title>Aug 08, 2026: 32 contributions</title></rect><rect x="384" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 09, 2026: 14 contributions</title></rect><rect x="384" y="36" width="9" height="9" rx="1.5" fill="#40c463"><title>Aug 10, 2026: 21 contributions</title></rect><rect x="384" y="48" width="9" height="9" rx="1.5" fill="#40c463"><title>Aug 11, 2026: 20 contributions</title></rect><rect x="384" y="60" width="9" height="9" rx="1.5" fill="#40c463"><title>Aug 12, 2026: 17 contributions</title></rect><rect x="384" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 13, 2026: 8 contributions</title></rect><rect x="384" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 14, 2026: 7 contributions</title></rect><rect x="384" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 15, 2026: 0 contributions</title></rect><rect x="396" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 16, 2026: 0 contributions</title></rect><rect x="396" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 17, 2026: 0 contributions</title></rect><rect x="396" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 18, 2026: 0 contributions</title></rect><rect x="396" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 19, 2026: 2 contributions</title></rect><rect x="396" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 20, 2026: 3 contributions</title></rect><rect x="396" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 21, 2026: 0 contributions</title></rect><rect x="396" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 22, 2026: 0 contributions</title></rect><rect x="408" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 23, 2026: 0 contributions</title></rect><rect x="408" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 24, 2026: 0 contributions</title></rect><rect x="408" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 25, 2026: 0 contributions</title></rect><rect x="408" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 26, 2026: 6 contributions</title></rect><rect x="408" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 27, 2026: 0 contributions</title></rect><rect x="408" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 28, 2026: 0 contributions</title></rect><rect x="408" y="96" width="9" height="9" rx="1.5" fill="#40c463"><title>Aug 29, 2026: 26 contributions</title></rect><rect x="420" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Aug 30, 2026: 10 contributions</title></rect><rect x="420" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Aug 31, 2026: 0 contributions</title></rect><rect x="420" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 01, 2026: 2 contributions</title></rect><rect x="420" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 02, 2026: 0 contributions</title></rect><rect x="420" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 03, 2026: 0 contributions</title></rect><rect x="420" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 04, 2026: 0 contributions</title></rect><rect x="420" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 05, 2026: 0 contributions</title></rect><rect x="432" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 06, 2026: 0 contributions</title></rect><rect x="432" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 07, 2026: 0 contributions</title></rect><rect x="432" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 08, 2026: 0 contributions</title></rect><rect x="432" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 09, 2026: 0 contributions</title></rect><rect x="432" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 10, 2026: 4 contributions</title></rect><rect x="432" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 11, 2026: 1 contribution</title></rect><rect x="432" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 12, 2026: 0 contributions</title></rect><rect x="444" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 13, 2026: 4 contributions</title></rect><rect x="444" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 14, 2026: 0 contributions</title></rect><rect x="444" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 15, 2026: 0 contributions</title></rect><rect x="444" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 16, 2026: 1 contribution</title></rect><rect x="444" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 17, 2026: 3 contributions</title></rect><rect x="444" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 18, 2026: 1 contribution</title></rect><rect x="444" y="96" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 19, 2026: 1 contribution</title></rect><rect x="456" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 20, 2026: 3 contributions</title></rect><rect x="456" y="36" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 21, 2026: 1 contribution</title></rect><rect x="456" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 22, 2026: 1 contribution</title></rect><rect x="456" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 23, 2026: 8 contributions</title></rect><rect x="456" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 24, 2026: 12 contributions</title></rect><rect x="456" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Sep 25, 2026: 1 contribution</title></rect><rect x="456" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 26, 2026: 0 contributions</title></rect><rect x="468" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 27, 2026: 0 contributions</title></rect><rect x="468" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 28, 2026: 0 contributions</title></rect><rect x="468" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 29, 2026: 0 contributions</title></rect><rect x="468" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Sep 30, 2026: 0 contributions</title></rect><rect x="468" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 01, 2026: 0 contributions</title></rect><rect x="468" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 02, 2026: 2 contributions</title></rect><rect x="468" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 03, 2026: 0 contributions</title></rect><rect x="480" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 04, 2026: 2 contributions</title></rect><rect x="480" y="36" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 05, 2026: 6 contributions</title></rect><rect x="480" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 06, 2026: 0 contributions</title></rect><rect x="480" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 07, 2026: 7 contributions</title></rect><rect x="480" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 08, 2026: 1 contribution</title></rect><rect x="480" y="84" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 09, 2026: 4 contributions</title></rect><rect x="480" y="96" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 10, 2026: 6 contributions</title></rect><rect x="492" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 11, 2026: 14 contributions</title></rect><rect x="492" y="36" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 12, 2026: 13 contributions</title></rect><rect x="492" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 13, 2026: 0 contributions</title></rect><rect x="492" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 14, 2026: 0 contributions</title></rect><rect x="492" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 15, 2026: 0 contributions</title></rect><rect x="492" y="84" width="9" height="9" rx="1.5" fill="#30a14e"><title>Oct 16, 2026: 34 contributions</title></rect><rect x="492" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 17, 2026: 0 contributions</title></rect><rect x="504" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 18, 2026: 0 contributions</title></rect><rect x="504" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 19, 2026: 0 contributions</title></rect><rect x="504" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 20, 2026: 4 contributions</title></rect><rect x="504" y="60" width="9" height="9" rx="1.5" fill="#40c463"><title>Oct 21, 2026: 21 contributions</title></rect><rect x="504" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 22, 2026: 15 contributions</title></rect><rect x="504" y="84" width="9" height="9" rx="1.5" fill="#30a14e"><title>Oct 23, 2026: 34 contributions</title></rect><rect x="504" y="96" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 24, 2026: 8 contributions</title></rect><rect x="516" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 25, 2026: 8 contributions</title></rect><rect x="516" y="36" width="9" height="9" rx="1.5" fill="#40c463"><title>Oct 26, 2026: 20 contributions</title></rect><rect x="516" y="48" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Oct 27, 2026: 13 contributions</title></rect><rect x="516" y="60" width="9" height="9" rx="1.5" fill="#40c463"><title>Oct 28, 2026: 23 contributions</title></rect><rect x="516" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Oct 29, 2026: 0 contributions</title></rect><rect x="516" y="84" width="9" height="9" rx="1.5" fill="#40c463"><title>Oct 30, 2026: 17 contributions</title></rect><rect x="516" y="96" width="9" height="9" rx="1.5" fill="#30a14e"><title>Oct 31, 2026: 35 contributions</title></rect><rect x="528" y="24" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Nov 01, 2026: 12 contributions</title></rect><rect x="528" y="36" width="9" height="9" rx="1.5" fill="#216e39"><title>Nov 02, 2026: 67 contributions</title></rect><rect x="528" y="48" width="9" height="9" rx="1.5" fill="#40c463"><title>Nov 03, 2026: 25 contributions</title></rect><rect x="528" y="60" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Nov 04, 2026: 16 contributions</title></rect><rect x="528" y="72" width="9" height="9" rx="1.5" fill="#9be9a8"><title>Nov 05, 2026: 1 contribution</title></rect><rect x="528" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 06, 2026: 0 contributions</title></rect><rect x="528" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 07, 2026: 0 contributions</title></rect><rect x="540" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 08, 2026: 0 contributions</title></rect><rect x="540" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 09, 2026: 0 contributions</title></rect><rect x="540" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 10, 2026: 0 contributions</title></rect><rect x="540" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 11, 2026: 0 contributions</title></rect><rect x="540" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 12, 2026: 0 contributions</title></rect><rect x="540" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 13, 2026: 0 contributions</title></rect><rect x="540" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 14, 2026: 0 contributions</title></rect><rect x="552" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 15, 2026: 0 contributions</title></rect><rect x="552" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 16, 2026: 0 contributions</title></rect><rect x="552" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 17, 2026: 0 contributions</title></rect><rect x="552" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 18, 2026: 0 contributions</title></rect><rect x="552" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 19, 2026: 0 contributions</title></rect><rect x="552" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 20, 2026: 0 contributions</title></rect><rect x="552" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 21, 2026: 0 contributions</title></rect><rect x="564" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 22, 2026: 0 contributions</title></rect><rect x="564" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 23, 2026: 0 contributions</title></rect><rect x="564" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 24, 2026: 0 contributions</title></rect><rect x="564" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 25, 2026: 0 contributions</title></rect><rect x="564" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 26, 2026: 0 contributions</title></rect><rect x="564" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 27, 2026: 0 contributions</title></rect><rect x="564" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 28, 2026: 0 contributions</title></rect><rect x="576" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 29, 2026: 0 contributions</title></rect><rect x="576" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Nov 30, 2026: 0 contributions</title></rect><rect x="576" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 01, 2026: 0 contributions</title></rect><rect x="576" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 02, 2026: 0 contributions</title></rect><rect x="576" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 03, 2026: 0 contributions</title></rect><rect x="576" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 04, 2026: 0 contributions</title></rect><rect x="576" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 05, 2026: 0 contributions</title></rect><rect x="588" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 06, 2026: 0 contributions</title></rect><rect x="588" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 07, 2026: 0 contributions</title></rect><rect x="588" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 08, 2026: 0 contributions</title></rect><rect x="588" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 09, 2026: 0 contributions</title></rect><rect x="588" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 10, 2026: 0 contributions</title></rect><rect x="588" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 11, 2026: 0 contributions</title></rect><rect x="588" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 12, 2026: 0 contributions</title></rect><rect x="600" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 13, 2026: 0 contributions</title></rect><rect x="600" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 14, 2026: 0 contributions</title></rect><rect x="600" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 15, 2026: 0 contributions</title></rect><rect x="600" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 16, 2026: 0 contributions</title></rect><rect x="600" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 17, 2026: 0 contributions</title></rect><rect x="600" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 18, 2026: 0 contributions</title></rect><rect x="600" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 19, 2026: 0 contributions</title></rect><rect x="612" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 20, 2026: 0 contributions</title></rect><rect x="612" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 21, 2026: 0 contributions</title></rect><rect x="612" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 22, 2026: 0 contributions</title></rect><rect x="612" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 23, 2026: 0 contributions</title></rect><rect x="612" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 24, 2026: 0 contributions</title></rect><rect x="612" y="84" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 25, 2026: 0 contributions</title></rect><rect x="612" y="96" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 26, 2026: 0 contributions</title></rect><rect x="624" y="24" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 27, 2026: 0 contributions</title></rect><rect x="624" y="36" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 28, 2026: 0 contributions</title></rect><rect x="624" y="48" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 29, 2026: 0 contributions</title></rect><rect x="624" y="60" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 30, 2026: 0 contributions</title></rect><rect x="624" y="72" width="9" height="9" rx="1.5" fill="#ebedf0"><title>Dec 31, 2026: 0 contributions</title></rect></svg></div><div class="github-legend" aria-hidden="true">Less <i style="--level:#ebedf0"></i><i style="--level:#9be9a8"></i><i style="--level:#40c463"></i><i style="--level:#30a14e"></i><i style="--level:#216e39"></i> More</div></a><div class="github-meta"><span class="github-updated">2026 activity · Updated Nov 5, 2026</span><a href="https://github.com/404christiann?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31" target="_blank" rel="noopener noreferrer">View on GitHub</a></div><p class="calendar-hint">Swipe the calendar to see the full year.</p></section>
-          <section id="reference-contact" aria-labelledby="ref-contact-title">
-            <header class="section-head"><h2 id="ref-contact-title">Let’s connect</h2><p>Have a role or project in mind? I’d like to hear about it.</p></header>
-            <a class="talk" href="https://www.linkedin.com/in/christian-alcala-a0b999155/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
-            <div class="email-row"><span class="email-address" id="contact-email">christianjavieralcala@gmail.com</span><button class="copy-email" type="button" aria-label="Copy email address" aria-describedby="contact-email">Copy email</button></div>
-            <p class="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
-          </section>
           <footer class="footer"><p>© 2026 Christian Alcala</p><nav aria-label="Social links"><a href="https://github.com/404christiann" target="_blank" rel="noopener noreferrer" aria-label="Christian on GitHub" title="GitHub"><img class="footer-github" src="/founderfolio-assets/social-github.svg" alt="" width="24" height="24"></a><a href="https://www.linkedin.com/in/christian-alcala-a0b999155/" target="_blank" rel="noopener noreferrer" aria-label="Christian on LinkedIn" title="LinkedIn"><img class="footer-linkedin" src="/founderfolio-assets/social-linkedin.svg" alt="" width="22" height="22"></a></nav></footer>
         </div>
       </main>
   <script>
     (()=>{
-      const copyButton=document.querySelector('.copy-email');
-      const email=document.querySelector('.email-address');
+      const copyButton=document.querySelector('.email-button');
+      const email=document.querySelector('.email-address').textContent;
       const copyStatus=document.querySelector('.copy-status');
+      let reset;
       copyButton.addEventListener('click',async()=>{
-        copyButton.disabled=true;
-        try {
-          if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-          await navigator.clipboard.writeText(email.textContent.trim());
-          copyStatus.textContent='Email copied.';
-        } catch {
-          const range=document.createRange();
-          range.selectNodeContents(email);
-          const selection=window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-          copyStatus.textContent='Email selected. Copy it using your keyboard or touch menu.';
-        } finally {
-          copyButton.disabled=false;
-        }
+        let copied=true;
+        try { await navigator.clipboard.writeText(email); } catch { copied=false; }
+        clearTimeout(reset);
+        copyStatus.classList.toggle('is-error',!copied);
+        copyStatus.textContent=copied?'Email copied. Talk soon!':`Your browser blocked copying. My email is ${email}`;
+        copyButton.classList.toggle('is-sent',copied);
+        if (copied) reset=setTimeout(()=>{ copyButton.classList.remove('is-sent'); copyStatus.textContent=''; },3400);
       });
       const chart=document.querySelector('.contribution-chart');
       if (chart) {
@@ -312,13 +300,125 @@ section { margin-top:4rem; scroll-margin-top:1.5rem; }
           chart.setAttribute('aria-label',`GitHub contribution calendar for ${data.username} in ${data.year}. ${total} contributions. Updated ${long}.`);
           chart.innerHTML=labels+rects;
           document.querySelector('.github-total strong').textContent=total;
+          // Early in January the count is too small to be worth showing, so the button keeps saying GitHub.
+          if (data.total>=50) {
+            const link=document.querySelector('.github-link');
+            link.querySelector('.github-link-text').textContent=`${total} this year`;
+            link.setAttribute('aria-label',`GitHub, ${total} contributions in ${data.year} (opens in a new tab)`);
+          }
+          // One square per week for the last 12 weeks, colored by that week's busiest day.
+          document.querySelectorAll('.github-weeks i').forEach((square,i)=>{
+            if (data.weeks[i]) square.style.setProperty('--week',colors[data.weeks[i]]);
+          });
           document.querySelector('.github-card').setAttribute('aria-label',`Open Christian’s GitHub profile, ${total} contributions in ${data.year}`);
           document.querySelector('.github-updated').textContent=`${data.year} activity · Updated ${short}`;
           document.querySelector('.github-meta a').href=`https://github.com/${data.username}?tab=overview&from=${data.year}-01-01&to=${data.year}-12-31`;
         }).catch(()=>{});
       }
+      // The Onzio mascot. The eyes are the Onzio site's own: pills placed on a sphere, moved by springs, closed by lids.
+      // Keep the numbers in step with src/stageshow/demos/onzio/ball.tsx and engine.ts.
+      const ball=document.querySelector('.drop--ball'), ballRow=ball.closest('.work-row');
+      const rad=degrees=>degrees*Math.PI/180;
+      const spring=(x,k,z)=>({ x,to:x,v:0,k,z });
+      const step=(s,dt)=>{ s.v+=(-s.k*(s.x-s.to)-2*s.z*Math.sqrt(s.k)*s.v)*dt; s.x+=s.v*dt; };
+      const eyes=[{ lon:-2.68,lat:8.64,w:.2535,h:.5743 },{ lon:29.26,lat:17.54,w:.2337,h:.5346 }];
+      const eyeParts=[...ball.querySelectorAll('.ball-eye')].map(eye=>({ eye,pill:eye.querySelector('rect'),lid:eye.querySelector('path') }));
+      const gazeLon=spring(0,1300,.62), gazeLat=spring(0,1300,.62), smile=spring(0,420,.62);
+      let blinkAt=-1, blinkTwice=false, beat=0, lastFrame=0, frame=0, stopAt=Infinity;
+      const look=(lon,lat)=>{ gazeLon.to=lon; gazeLat.to=lat; };
+      const blink=(now,twice=false)=>{ blinkAt=now; blinkTwice=twice; };
+      // A blink: 75ms down, 30ms shut, 140ms up.
+      const lidDrop=now=>{
+        if (blinkAt<0) return 0;
+        const turn=Math.floor((now-blinkAt)/245), t=(now-blinkAt)%245;
+        if (turn>=(blinkTwice?2:1)) { blinkAt=-1; return 0; }
+        return t<75?(t/75)**3:t<105?1:(1-(t-105)/140)**3;
+      };
+      const drawEyes=now=>{
+        const shut=lidDrop(now), radius=122.6;
+        const stretch=1+Math.min(.07,Math.hypot(gazeLon.v,gazeLat.v)/6000), dir=Math.atan2(-gazeLat.v,gazeLon.v)*180/Math.PI;
+        eyes.forEach((e,i)=>{
+          const { eye,pill,lid }=eyeParts[i], lon=rad(e.lon+gazeLon.x), lat=rad(e.lat+gazeLat.x);
+          const x=185.96+radius*Math.sin(lon)*Math.cos(lat), y=183.2-radius*Math.sin(lat)*.95;
+          const w=e.w*radius*Math.cos(lon), h=e.h*radius*Math.sqrt(Math.max(.1,Math.cos(lat)));
+          eye.setAttribute('transform',`translate(${x} ${y}) rotate(${dir}) scale(${stretch} ${1/stretch}) rotate(${-dir}) rotate(-24)`);
+          for (const [name,value] of Object.entries({ x:-w/2,y:-h/2,width:w,height:h,rx:w/2 })) pill.setAttribute(name,value);
+          const up=Math.max(0,smile.x), top=shut*.93, side=w+4, arch=w/2+6;
+          const y0=(-h/2-2)*(1-top)+h/2*top, bottom=h/2+2-shut*.02*h, edge=bottom-up*.4*h, curve=bottom-up*.92*h;
+          lid.setAttribute('d',`M${-side} ${y0}L${side} ${y0}L${side} ${edge}L${arch} ${edge}Q0 ${curve} ${-arch} ${edge}L${-side} ${edge}Z`);
+        });
+      };
+      // One simulation moves everything, so nothing can drift apart. Units are px for a 28px ball, and seconds.
+      const arrow=ballRow.querySelector('.arrow'), shadow=ballRow.querySelector('.ball-shadow'), ballBody=ball.querySelector('.ball-body'), ballSpin=ball.querySelector('.ball-spin');
+      const gravity=620, bounce=.55, hidden=40;
+      const squash=spring(1,620,.42), spin=spring(-220,22,1), arrowX=spring(0,260,1);
+      let height=hidden, speed=0, hovering=false, crouch=0, launch=0, settledAt=0, unit=1, eyesDrawn='';
+      const hop=(now,top)=>{ squash.to=.9; crouch=now+110; launch=Math.sqrt(2*gravity*top); };
+      const move=(dt,now)=>{
+        if (hovering) {
+          if (launch && now>=crouch) { speed=launch; launch=0; squash.v+=1.4; }
+          if (height>0 || speed>0) {
+            speed-=gravity*dt; height+=speed*dt;
+            squash.to=1+Math.min(.06,Math.abs(speed)*.0005);
+            if (height<=0) {
+              const impact=-speed;
+              height=0; squash.to=1; squash.v-=Math.min(impact*.076,9);
+              speed=impact>28?impact*bounce:0;
+              if (!speed && !settledAt) settledAt=now;
+            }
+          }
+          if (height<24) arrowX.to=48;
+        } else {
+          // Leaving: a soft pull back up, carrying on from the speed it already has.
+          speed+=(-420*(height-hidden-4)-41*speed)*dt; height+=speed*dt;
+          if (height<0) { height=0; speed=0; }
+          squash.to=1; if (height>12) arrowX.to=0;
+        }
+        [squash,spin,arrowX,gazeLon,gazeLat,smile].forEach(s=>step(s,dt));
+      };
+      const drawBall=now=>{
+        const near=Math.max(0,1-height/hidden), wide=1/Math.sqrt(squash.x);
+        ball.style.translate=`0 ${-height*unit}px`;
+        ballBody.style.transform=`scale(${wide},${squash.x})`;
+        ballSpin.style.transform=`rotate(${spin.x}deg)`;
+        arrow.style.translate=`${arrowX.x*unit}px 0`;
+        shadow.style.opacity=near; shadow.style.transform=`scale(${(.35+.65*near)*wide})`;
+        const key=[gazeLon.x,gazeLat.x,smile.x].map(v=>v.toFixed(2)).join()+(blinkAt<0?'':now);
+        if (key!==eyesDrawn) { eyesDrawn=key; drawEyes(now); }
+      };
+      // The contact form's "happy" and "searching" looks, in ms from when the ball settles. Repeats every 5.2s.
+      const beats=[
+        [0,now=>{ smile.to=1; hop(now,7); }],[800,now=>hop(now,8)],[1700,()=>{ smile.to=0; }],
+        [1950,()=>look(-17.2,6.6)],[2450,()=>look(-5.1,13.5)],[2900,()=>look(16.6,7.4)],[3350,()=>look(8.2,-2.4)],
+        [3800,now=>blink(now)],[3880,()=>look(0,0)],[4550,now=>blink(now,true)],
+      ];
+      const play=now=>{
+        for (let left=Math.min(.05,Math.max(0,(now-lastFrame)/1000));left>0;left-=.002) move(Math.min(.002,left),now);
+        lastFrame=now;
+        while (hovering && settledAt && now-settledAt>=Math.floor(beat/beats.length)*5200+beats[beat%beats.length][0]) beats[beat++%beats.length][1](now);
+        if (now>=stopAt) { height=hidden; speed=0; [[squash,1],[spin,-220],[arrowX,0],[gazeLon,0],[gazeLat,0],[smile,0]].forEach(([s,x])=>{ s.x=s.to=x; s.v=0; }); blinkAt=-1; }
+        drawBall(now);
+        frame=now<stopAt?requestAnimationFrame(play):0;
+      };
+      // Set the resting styles up front, so the hover CSS never shows through for a frame.
+      ball.style.transition=arrow.style.transition='none'; drawBall(0);
+      const enter=event=>{
+        if (hovering || event.pointerType!=='mouse' || !matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return;
+        hovering=true; unit=ball.offsetWidth/28;
+        settledAt=beat=launch=0; stopAt=Infinity; spin.to=0; if (!frame) spin.v=420;
+        speed=Math.min(speed,60); // Coming back while it flies out: it turns around straight away.
+        if (!frame) { lastFrame=performance.now(); frame=requestAnimationFrame(play); }
+      };
+      ballRow.addEventListener('pointerenter',enter);
+      ballRow.addEventListener('pointermove',enter);
+      ballRow.addEventListener('pointerleave',()=>{
+        if (!hovering) return;
+        hovering=false; launch=0; smile.to=0; look(0,0); stopAt=performance.now()+900;
+      });
       document.addEventListener('keydown',()=>document.body.classList.add('keyboard'));
       document.addEventListener('pointerdown',()=>document.body.classList.remove('keyboard'));
+      // Moving the mouse ends keyboard mode, so hover motion always plays. Scrolling also fires this event, with no movement.
+      document.addEventListener('pointermove',event=>{ if (event.movementX || event.movementY) document.body.classList.remove('keyboard'); });
     })();
   </script>
 </body>
