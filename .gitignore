@@ -30,3 +30,8 @@ next-env.d.ts
 
 # Vercel
 .vercel
+
+# internal notes stay local; the README and the brand credits are public
+*.md
+!/README.md
+!/src/stageshow/kit/brands/SOURCES.md
